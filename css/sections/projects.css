@@ -43,6 +43,11 @@
 .card-icon.ic-exam { background: linear-gradient(135deg, #3b82f6, #4f46e5); color: #fff; }
 .card-icon.ic-mx { background: #0c0b09; border: 1px solid #c9a55c; }
 .card-icon.ic-pb { background: #0f1512; border: 1px solid #22c55e55; }
+.card-icon.ic-app { overflow: hidden; border: 1px solid #2f3338; }
+.card-icon.ic-app img { width: 100%; height: 100%; }
+.card-icon.ic-genie { background: linear-gradient(145deg, #a855f7, #4c1d95); color: #fff; }
+.card-icon.ic-dock { background: linear-gradient(145deg, #38bdf8, #1e40af); color: #fff; }
+.card-icon.ic-dock svg { width: 60%; height: 60%; }
 .card-icon.ic-pb img { width: 74%; height: 74%; }
 .card-icon.ic-mx img { width: 78%; height: 78%; }
 span.badge { cursor: default; }
@@ -88,6 +93,14 @@ a.card-preview::after { content: ""; position: absolute; left: 0; right: 0; top:
 .cards:not(.flat) .card.pos-c:hover .card-preview.phone,
 .cards:not(.flat) .card.pos-c:focus-visible .card-preview.phone { translate: 0 50%; }
 .card-preview.phone img { display: block; width: 100%; border-radius: 25px; }
-@media (prefers-reduced-motion: reduce) { .card.pos-c:hover .pv-scroll { transition: none; } .card.pos-c:hover .pv-swap img + img, .card.pos-c:hover .pv-swap img:first-child { animation: none; } }
+/* several phone screens, one after the other */
+.pv-cycle { display: grid; }
+.pv-cycle img { grid-area: 1 / 1; }
+.pv-cycle img + img { opacity: 0; }
+.card.pos-c:hover .pv-cycle img:nth-child(2) { animation: pvSecond 9s ease-in-out infinite; }
+.card.pos-c:hover .pv-cycle img:nth-child(3) { animation: pvThird 9s ease-in-out infinite; }
+@keyframes pvSecond { 0%, 28% { opacity: 0; } 34%, 90% { opacity: 1; } 91%, 100% { opacity: 0; } }
+@keyframes pvThird { 0%, 61% { opacity: 0; } 67%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .card.pos-c:hover .pv-cycle img + img { animation: none; } .card.pos-c:hover .pv-scroll { transition: none; } .card.pos-c:hover .pv-swap img + img, .card.pos-c:hover .pv-swap img:first-child { animation: none; } }
 .card-site { margin-left: auto; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--muted); transition: color .2s; }
 .card-site:hover { color: var(--text); }
