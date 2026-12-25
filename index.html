@@ -273,6 +273,15 @@
     <span class="foot-copy" data-b="text">© <span id="year">2026</span> PORTFOLIO · built live by 8 agents</span>
   </footer>
 
+  <!-- Agent control bar shown during the build intro -->
+  <div class="agent-bar" id="agentBar" aria-live="polite">
+    <span class="ab-dot"></span>
+    <span class="ab-text" id="abText">Spawning agents…</span>
+    <span class="ab-progress"><i id="abFill"></i></span>
+    <button class="ab-skip" id="skipBtn">Skip</button>
+    <span class="ab-deploy" id="abDeploy">Deploy</span>
+  </div>
+
   <!-- page-wide layer for the agent cursors, boxes and copied pieces -->
   <div class="page-fx" id="pageFx" aria-hidden="true"></div>
   <script type="module" src="js/main.js"></script>
