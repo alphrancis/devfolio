@@ -1,0 +1,17 @@
+/* ===== NAV ===== */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: 66px;
+  display: flex; align-items: center; gap: 2rem; padding: 0 4vw;
+  border-bottom: 1px solid var(--line); background: rgba(10, 10, 10, .55); backdrop-filter: blur(12px);
+  transition: background .3s;
+}
+.nav.scrolled { background: rgba(10, 10, 10, .9); }
+.logo { font-family: var(--display); font-size: 1.35rem; letter-spacing: .03em; display: inline-block; }
+.nav-links { display: flex; gap: 2.4rem; margin: 0 auto; }
+.nav-links a { font-size: .82rem; color: var(--muted); transition: color .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-status { font-size: .7rem; color: var(--muted); }
+.nav-cta { font-size: .85rem; font-weight: 700; }
+.nav-cta:hover { color: var(--accent); }
+.menu-btn { display: none; background: none; border: 0; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; z-index: 60; }
+.menu-btn span { width: 22px; height: 2px; background: var(--text); transition: .3s; }

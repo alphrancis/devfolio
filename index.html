@@ -10,13 +10,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- order matters: later files override earlier ones -->
   <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/nav.css" />
   <link rel="stylesheet" href="css/buttons.css" />
   <link rel="stylesheet" href="css/sections/shared.css" />
   <link rel="stylesheet" href="css/animations.css" />
 </head>
 <body>
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#home" class="logo" data-b="text">AL PHRANCIS<span class="hl">.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#work" data-b="text">Work</a>
+      <a href="#about" data-b="text">About</a>
+      <a href="#journey" data-b="text">Journey</a>
+      <a href="#contact" data-b="text">Contact</a>
+    </nav>
+    <span class="nav-status" data-b="text"><i class="dot"></i>Open for OJT</span>
+    <a href="#contact" class="nav-cta" data-b="text">Let's talk <span class="hl">↗</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" data-b="box"><span></span><span></span><span></span></button>
+  </header>
+
   <main>
   </main>
 
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
