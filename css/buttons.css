@@ -1,0 +1,7 @@
+/* ===== BUTTONS ===== */
+.btn-main {
+  display: inline-flex; align-items: center; gap: 2.2rem; font-weight: 600; font-size: .85rem;
+  padding: .95rem 1.4rem; border: 0; border-radius: 3px; cursor: pointer;
+  background: var(--accent-2); color: #0a0a0a; transition: background .2s, transform .2s;
+}
+.btn-main:hover { background: var(--accent); transform: translateY(-2px); }

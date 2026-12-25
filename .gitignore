@@ -1,0 +1,11 @@
+# editor and local tool settings
+.claude/
+.vscode/
+
+# system files
+.DS_Store
+Thumbs.db
+
+# never commit keys or local settings
+.env
+.env.*

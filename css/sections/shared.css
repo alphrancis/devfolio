@@ -1,0 +1,9 @@
+/* ===== SECTIONS ===== */
+.sec { max-width: var(--wrap); margin: 0 auto; padding: 7.5rem 4vw 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-bottom: 2rem; }
+.sec-label { font-size: .68rem; font-weight: 600; letter-spacing: .14em; color: var(--muted); margin-bottom: .8rem; display: table; }
+.sec-title { font-family: var(--display); font-weight: 400; font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: .95; letter-spacing: .005em; display: table; }
+.sec-title.small { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.sec-title.big { font-size: clamp(3rem, 6.5vw, 5.6rem); }
+.sec-link { font-size: .7rem; font-weight: 700; letter-spacing: .1em; white-space: nowrap; display: inline-block; }
+.sec-link:hover { color: var(--accent); }
