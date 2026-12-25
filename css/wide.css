@@ -1,0 +1,95 @@
+/* ===== WIDE SCREENS (monitors) =====
+   The sections run edge to edge like the hero, and all text, cards and spacing grow with the screen.
+   --u is the unit the sections are sized in: 15px on a laptop, about 16px on a 1920x1080 monitor.
+   Change the numbers in --u to make the sections bigger or smaller at once.
+   It also follows the height, so a section still fits on a short, very wide screen. */
+@media (min-width: 1400px) {
+  :root { --wrap: none; --u: clamp(15px, min(.85vw, 1.7vh), 24px); }
+
+  /* hero: --hu is its own unit, 16px on a laptop. Everything grows together, so a monitor shows
+     the same picture as a laptop, only bigger. */
+  .hero, .nav { --hu: max(16px, min(.94vw, 1.95vh)); }
+  .hero { grid-template-columns: minmax(0, 1fr) calc(29.4 * var(--hu)) minmax(0, 1fr); }
+  .hero-word { font-size: min(23.5vw, 26 * var(--hu)); }
+  .hero-left { max-width: calc(22.5 * var(--hu)); }
+  .hello { font-size: calc(2.7 * var(--hu)); }
+  .hero-name { font-size: calc(5 * var(--hu)); }
+  .hero-role { font-size: calc(1.2 * var(--hu)); margin: calc(.9 * var(--hu)) 0 calc(1.1 * var(--hu)); }
+  .hero-copy { font-size: calc(.88 * var(--hu)); margin-bottom: calc(1.6 * var(--hu)); }
+  .hero-loc { font-size: calc(.66 * var(--hu)); margin-top: calc(1.4 * var(--hu)); }
+  .hero .btn-main { font-size: calc(.85 * var(--hu)); padding: calc(.95 * var(--hu)) calc(1.4 * var(--hu)); gap: calc(2.2 * var(--hu)); }
+  .hero-term { width: calc(19.4 * var(--hu)); }
+  .term-bar { font-size: calc(.66 * var(--hu)); padding: calc(.55 * var(--hu)) calc(.8 * var(--hu)); }
+  .term-body { font-size: calc(.7 * var(--hu)); padding: calc(.75 * var(--hu)) calc(.95 * var(--hu)) calc(.9 * var(--hu)); }
+  .hero-bar { font-size: calc(.66 * var(--hu)); }
+  .nav .logo { font-size: calc(1.35 * var(--hu)); }
+  .nav-links { gap: calc(2.4 * var(--hu)); }
+  .nav-links a { font-size: calc(.82 * var(--hu)); }
+  .nav-status { font-size: calc(.7 * var(--hu)); }
+  .nav-cta { font-size: calc(.85 * var(--hu)); }
+
+  .sec-head { margin-bottom: calc(2.2 * var(--u)); }
+  .sec-label, .sec-link, .laurel-cap, .rec-head, .col-label { font-size: calc(.72 * var(--u)); }
+  .sec-title { font-size: calc(4.8 * var(--u)); }
+  .sec-title.small { font-size: calc(3.6 * var(--u)); }
+  .sec-title.big { font-size: calc(6.6 * var(--u)); }
+  .sec .muted { font-size: calc(1 * var(--u)); }
+
+  /* projects: bigger cards, fanned out further so the side ones can be read */
+  .cards { min-height: calc(27 * var(--u)); }
+  .card { width: calc(29 * var(--u)); padding: calc(1.7 * var(--u)) calc(1.8 * var(--u)) calc(1.6 * var(--u)); }
+  .card.pos-l { transform: translate(-84%, 46px) rotate(-9deg) scale(.95); }
+  .card.pos-r { transform: translate(84%, 46px) rotate(9deg) scale(.95); }
+  .card.pos-l:hover { transform: translate(-87%, 30px) rotate(-10deg) scale(.96); }
+  .card.pos-r:hover { transform: translate(87%, 30px) rotate(10deg) scale(.96); }
+  .card-pill { font-size: calc(.75 * var(--u)); }
+  .card-icon { width: calc(4 * var(--u)); height: calc(4 * var(--u)); font-size: calc(1.7 * var(--u)); }
+  .card-title { font-size: calc(1.35 * var(--u)); }
+  .card-desc { font-size: calc(1.05 * var(--u)); }
+  .badge { font-size: calc(1 * var(--u)); }
+  .badge small { font-size: calc(.58 * var(--u)); }
+  .card-preview:not(.phone) { width: calc(24 * var(--u)); } /* fits between the card and the nav bar */
+  .card-preview.phone { width: calc(12 * var(--u)); }
+
+  /* about: education and tech stack side by side */
+  .about-head { grid-template-columns: 1.6fr 1fr; gap: 6vw; margin-bottom: calc(2.4 * var(--u)); }
+  .about-copy { max-width: none; }
+  .about-grid { grid-template-columns: 2.5fr 1fr .85fr; }
+  .about-skills { display: grid; grid-template-columns: 1fr 1.4fr; column-gap: 2.4vw; align-content: start; }
+  .about-skills > .col-label { grid-column: 1 / -1; }
+  .about-skills .col-sub { margin-top: 0; font-size: calc(.68 * var(--u)); }
+  .edu { padding: calc(.8 * var(--u)) 0; }
+  .edu b { font-size: calc(1 * var(--u)); }
+  .edu small, .edu > span { font-size: calc(.82 * var(--u)); }
+  .stack-grp { grid-template-columns: calc(5.6 * var(--u)) 1fr; }
+  .stack-k { font-size: calc(.65 * var(--u)); }
+  .chips > span { font-size: calc(.8 * var(--u)); }
+  .step { grid-template-columns: calc(2.6 * var(--u)) 1fr; }
+  .step-num { font-size: calc(1.5 * var(--u)); }
+  .step b { font-size: calc(.88 * var(--u)); }
+  .step small { font-size: calc(.88 * var(--u)); }
+  .quote p { font-size: calc(1.6 * var(--u)); }
+  .sign { font-size: calc(2.3 * var(--u)); margin-top: auto; } /* signed at the bottom of the card */
+  .quote small { font-size: calc(.65 * var(--u)); }
+
+  /* journey */
+  .journey { gap: 6vw; }
+  .job { grid-template-columns: calc(9 * var(--u)) 1fr 24px; padding: calc(1.5 * var(--u)) 0; }
+  .job-year { font-size: calc(.82 * var(--u)); }
+  .job b { font-size: calc(1.2 * var(--u)); }
+  .job small { font-size: calc(.9 * var(--u)); }
+  .miles-title { font-size: calc(3 * var(--u)); }
+  .mile { font-size: calc(.8 * var(--u)); }
+  .mile b { font-size: calc(1 * var(--u)); }
+
+  /* contact */
+  .contact { gap: 6vw; }
+  .contact-left .muted { max-width: calc(26 * var(--u)); }
+  .info small { font-size: calc(.68 * var(--u)); }
+  .info b { font-size: calc(1.1 * var(--u)); }
+  .contact-form { gap: calc(.8 * var(--u)); padding: calc(1.6 * var(--u)); }
+  .contact-form input, .contact-form textarea { font-size: calc(.95 * var(--u)); padding: calc(.9 * var(--u)) calc(1 * var(--u)); }
+  .sec .btn-main { font-size: calc(.92 * var(--u)); }
+
+  .footer, .replay-btn { font-size: calc(.76 * var(--u)); }
+}
