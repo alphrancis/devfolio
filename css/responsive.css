@@ -47,8 +47,12 @@
   .card-title { font-size: 1rem; }
   .card-desc { font-size: .88rem; margin-bottom: 1rem; }
   .badge { font-size: .85rem; padding: .35rem .65rem .35rem .5rem; }
-  .about-head, .journey, .contact { grid-template-columns: 1fr; gap: 2.5rem; }
+  .awards, .about-head, .journey, .contact { grid-template-columns: 1fr; gap: 2.5rem; }
   .about-grid { grid-template-columns: 1fr; }
+  /* phones: bigger certificates; tap one to see it in colour, swipe to move along */
+  .certs { --w: 70%; aspect-ratio: 1 / .69; }
+  .cert-foot { flex-direction: column-reverse; align-items: center; gap: .9rem; }
+  .cert-info { width: 100%; min-height: 5.6em; text-align: center; }
   .about-col, .about-col + .about-col { padding: 2rem 0 0; border-left: 0; }
   .quote { margin: 2rem 0 0; }
 }

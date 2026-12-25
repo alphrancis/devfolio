@@ -1,0 +1,43 @@
+/* awards */
+.awards { display: grid; grid-template-columns: .7fr 1.5fr; gap: 4rem; align-items: start; }
+.laurel { display: flex; align-items: center; gap: .4rem; margin: 2.2rem 0 .3rem; color: var(--accent); }
+.laurel b { font-family: var(--display); font-weight: 400; font-size: 6.5rem; line-height: 1; color: var(--text); }
+.laurel b i { font-style: normal; color: var(--muted); font-size: 3rem; vertical-align: top; }
+.leaf { width: 30px; height: 64px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.leaf.r { transform: scaleX(-1); }
+.laurel-cap { font-size: .7rem; font-weight: 700; letter-spacing: .16em; color: var(--muted); margin-bottom: .8rem; display: table; }
+.awards-left .muted { max-width: 340px; margin-bottom: 1.2rem; }
+.rec-head { display: flex; justify-content: space-between; font-size: .66rem; font-weight: 600; letter-spacing: .14em; color: var(--muted); padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+
+/* certificates: an endless strip gliding past (js/page/certificates.js moves it). They are drawn in black
+   and white dots, like the hero portrait; the one you point at comes to the middle in its real colours. */
+.awards-right { min-width: 0; }
+.certs { --w: 42%; position: relative; aspect-ratio: 1 / .43; overflow: hidden; outline: none; touch-action: pan-y; cursor: pointer; }
+.cert { border-radius: 8px; overflow: hidden; background: #0f0f10; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .9); }
+.cert img { display: block; width: 100%; height: auto; }
+.cert .cert-bw {
+  position: absolute; inset: 0; height: 100%; background: #0c0c0d;
+  filter: grayscale(1) contrast(1.15) brightness(.86); transition: opacity .35s;
+}
+/* the dots: a grid of round holes in a dark sheet over the grey picture */
+.cert::after {
+  content: ""; position: absolute; inset: 0; transition: opacity .35s;
+  background: radial-gradient(circle, transparent 1.45px, rgba(10, 10, 10, .82) 2.1px) 0 0 / 4px 4px;
+}
+.certs .cert {
+  position: absolute; left: 50%; top: 50%; width: var(--w); opacity: var(--o, 1); will-change: transform;
+  transform: translate(-50%, -50%) translateX(var(--x, 0%)) scale(var(--s, 1));
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .4s;
+}
+.certs.gliding .cert { transition: none; } /* moved a little every frame */
+.certs .cert.show { z-index: 2; }
+.cert.show .cert-bw, .cert.show::after { opacity: 0; }
+.certs:focus-visible { box-shadow: inset 0 0 0 1px var(--line-2); }
+.cert-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.cert-info { min-height: 4.4em; }
+.cert-info b { display: block; font-size: .95rem; font-weight: 600; line-height: 1.35; }
+.cert-info small { font-size: .78rem; color: var(--muted); }
+.cert-nav { display: flex; align-items: center; gap: .6rem; flex: none; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.cert-nav span { min-width: 4.6em; text-align: center; }
+.cert-nav button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); background: none; font-size: .75rem; cursor: pointer; transition: .2s; }
+.cert-nav button:hover { background: var(--accent); border-color: var(--accent); color: #0a0a0a; }

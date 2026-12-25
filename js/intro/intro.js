@@ -2,6 +2,7 @@
 import { $, $$, scrollInstant } from "../utils/dom.js";
 import { ABORT, runId, newRun } from "../utils/timing.js";
 import { cardsBox, fanCards } from "../page/project-cards.js";
+import { resetCerts } from "../page/certificates.js";
 import { revealOnScroll } from "../page/reveal.js";
 import { fx, done, active } from "./state.js";
 import { blankText } from "./typewriter.js";
@@ -18,6 +19,7 @@ function setup() {
   resetBar();
   done.clear();
   artReset();
+  resetCerts();
   cardsBox.classList.add("flat");
   $$(".rise, .enter").forEach(el => el.classList.remove("rise", "enter"));
   document.body.classList.add("no-anim"); // hide pieces instantly, no fade-out flash
