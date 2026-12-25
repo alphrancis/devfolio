@@ -23,8 +23,41 @@
   <link rel="stylesheet" href="css/wide.css" />
   <link rel="stylesheet" href="css/responsive.css" />
   <link rel="stylesheet" href="css/animations.css" />
+  <!-- "js": the waiting-to-be-built styles apply. "booting": hides the pieces until js/main.js starts (4s at most). -->
+  <script>
+    document.documentElement.classList.add("js", "booting");
+    setTimeout(() => document.documentElement.classList.remove("booting"), 4000);
+  </script>
+  <!-- fetch the modules side by side instead of one import after another -->
+  <link rel="modulepreload" href="js/config.js" />
+  <link rel="modulepreload" href="js/intro/agent-bar.js" />
+  <link rel="modulepreload" href="js/intro/auto-scroll.js" />
+  <link rel="modulepreload" href="js/intro/build-actions.js" />
+  <link rel="modulepreload" href="js/intro/crew.js" />
+  <link rel="modulepreload" href="js/intro/cursor.js" />
+  <link rel="modulepreload" href="js/intro/intro.js" />
+  <link rel="modulepreload" href="js/intro/letters.js" />
+  <link rel="modulepreload" href="js/intro/portrait.js" />
+  <link rel="modulepreload" href="js/intro/selection.js" />
+  <link rel="modulepreload" href="js/intro/state.js" />
+  <link rel="modulepreload" href="js/intro/typewriter.js" />
+  <link rel="modulepreload" href="js/intro/welcome.js" />
+  <link rel="modulepreload" href="js/page/contact-form.js" />
+  <link rel="modulepreload" href="js/page/nav.js" />
+  <link rel="modulepreload" href="js/page/project-cards.js" />
+  <link rel="modulepreload" href="js/page/reveal.js" />
+  <link rel="modulepreload" href="js/utils/dom.js" />
+  <link rel="modulepreload" href="js/utils/timing.js" />
 </head>
 <body>
+<!--
+  How the build intro reads this page:
+    data-b="text"  agent draws a box around the text, then types it
+    data-b="box"   agent draws a box around the element, taps it, then types any text inside
+    data-b="copy" data-group="x"  the first one is built like "box"; every other one in the
+                   group is copied from the first, pasted into place, and its text edited
+-->
+
   <!-- NAV -->
   <header class="nav">
     <a href="#home" class="logo" data-b="text">AL PHRANCIS<span class="hl">.</span></a>
@@ -97,7 +130,9 @@
         <a href="https://github.com/alphrancis" target="_blank" rel="noopener" class="sec-link" data-b="text">ALL PROJECTS <span class="hl">→</span></a>
       </div>
       <!-- Fanned project cards: click (or tap) a card at the side, or the ❮ ❯ arrows on the front card, to flip through them.
-           Hover the front card to see a preview of the project; click the preview to open the site (screenshots are in images/projects/). -->
+           Hover the front card to see a preview of the project; click the preview to open the site (screenshots are in images/projects/).
+           The agents build the top three cards piece by piece (card, label, icon, title, text, buttons),
+           then copy cards down to the rows below and retype their text (data-from = which card it copies). -->
       <div class="cards" id="cards">
         <article class="card pos-c" data-b="box" tabindex="0">
           <a class="card-preview" href="https://cognium-nu.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="pv-bar"><i></i><i></i><i></i><span data-url="cognium-nu.vercel.app"></span></span><span class="pv-screen"><img class="pv-scroll" src="images/projects/cognium.jpg" alt="" decoding="async" /></span></a>
@@ -271,6 +306,7 @@
   <footer class="footer">
     <span class="logo" data-b="text">AL PHRANCIS<span class="hl">.</span></span>
     <span class="foot-copy" data-b="text">© <span id="year">2026</span> PORTFOLIO · built live by 8 agents</span>
+    <button class="replay-btn" id="replayBtn" data-b="box">↻ Replay build</button>
   </footer>
 
   <!-- Agent control bar shown during the build intro -->
@@ -284,6 +320,6 @@
 
   <!-- page-wide layer for the agent cursors, boxes and copied pieces -->
   <div class="page-fx" id="pageFx" aria-hidden="true"></div>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js" onerror="document.documentElement.classList.remove('booting')"></script>
 </body>
 </html>
