@@ -1,0 +1,14 @@
+/* journey */
+.journey { display: grid; grid-template-columns: 1.6fr 1fr; gap: 4rem; border-top: 1px solid var(--line); }
+.job { display: grid; grid-template-columns: 130px 1fr 24px; gap: 1rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+.job-year { font-size: .72rem; color: var(--dim); }
+.job b { display: block; font-size: 1rem; font-weight: 600; }
+.job small { font-size: .78rem; color: var(--muted); }
+.job-plus { color: var(--muted); font-size: 1.1rem; }
+.job:first-child .job-year { color: var(--accent); }
+.miles { padding-top: 1.6rem; }
+.miles-title { font-family: var(--display); font-weight: 400; font-size: 2.6rem; line-height: .95; margin-bottom: 1.4rem; display: table; }
+.mile { display: grid; grid-template-columns: 34px 1fr auto; gap: .8rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--line); font-size: .72rem; }
+.mile b { display: block; font-size: .86rem; font-weight: 600; }
+.mile small { color: var(--dim); }
+.mile > span:last-child { color: var(--muted); }
