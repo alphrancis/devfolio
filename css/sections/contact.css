@@ -1,0 +1,17 @@
+/* contact */
+.contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; padding-bottom: 5rem; }
+.contact-left .muted { margin: 1.2rem 0 1.8rem; max-width: 360px; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-bottom: 1.4rem; }
+.info { display: block; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.info small { display: block; font-size: .62rem; font-weight: 700; letter-spacing: .14em; color: var(--muted); margin-bottom: .2rem; }
+.info b { font-size: .95rem; font-weight: 600; }
+a.info:hover b { color: var(--accent); }
+.contact-form { display: grid; gap: .7rem; padding: 1.4rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-2); }
+.contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.contact-form input, .contact-form textarea {
+  width: 100%; font: inherit; font-size: .88rem; color: var(--text); padding: .8rem .9rem; border-radius: 3px; resize: vertical;
+  background: var(--bg); border: 1px solid var(--line); outline: none; transition: border-color .2s;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+.contact-form .btn-main { justify-self: start; }
+.form-note { font-size: .8rem; color: var(--muted); min-height: 1.2em; }
