@@ -43,7 +43,8 @@
   .cards.flat .card { width: 100%; }
   .card-head { margin: 1rem 0 .7rem; }
   .card-icon { width: 48px; height: 48px; font-size: 1.25rem; border-radius: 12px; }
-  .card-preview { display: none; }
+  .card-preview, .tiles .card-preview.phone { display: none; }
+  .cards.tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; padding: 0; }
   .card-title { font-size: 1rem; }
   .card-desc { font-size: .88rem; margin-bottom: 1rem; }
   .badge { font-size: .85rem; padding: .35rem .65rem .35rem .5rem; }

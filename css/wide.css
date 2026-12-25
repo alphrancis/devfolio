@@ -50,6 +50,7 @@
   .badge small { font-size: calc(.58 * var(--u)); }
   .card-preview:not(.phone) { width: calc(24 * var(--u)); } /* fits between the card and the nav bar */
   .card-preview.phone { width: calc(12 * var(--u)); }
+  .cards.tiles { --foot: calc(5.4 * var(--u)); gap: calc(1.5 * var(--u)); }
 
   /* awards */
   .awards { grid-template-columns: 1fr 2fr; gap: 5vw; }

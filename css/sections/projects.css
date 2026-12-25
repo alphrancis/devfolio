@@ -80,13 +80,13 @@ a.card-preview::after { content: ""; position: absolute; left: 0; right: 0; top:
 .pv-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 /* full-page shots scroll slowly down the site while you hover */
 .pv-scroll { transition: object-position 1.2s ease; }
-.card.pos-c:hover .pv-scroll { object-position: 50% 100%; transition: object-position 14s linear .5s; }
+:is(.card.pos-c, .tiles .card):hover .pv-scroll { object-position: 50% 100%; transition: object-position 14s linear .5s; }
 /* the exam portal: the public page, then the admin dashboard */
 .pv-swap img { object-fit: contain; }
 .pv-swap img + img { opacity: 0; }
-.card.pos-c:hover .pv-swap img + img { animation: pvSwap 6s 1.2s ease-in-out infinite; }
+:is(.card.pos-c, .tiles .card):hover .pv-swap img + img { animation: pvSwap 6s 1.2s ease-in-out infinite; }
 @keyframes pvSwap { 0%, 100% { opacity: 0; } 12%, 55% { opacity: 1; } 67% { opacity: 0; } }
-.card.pos-c:hover .pv-swap img:first-child { animation: pvSwapOut 6s 1.2s ease-in-out infinite; }
+:is(.card.pos-c, .tiles .card):hover .pv-swap img:first-child { animation: pvSwapOut 6s 1.2s ease-in-out infinite; }
 @keyframes pvSwapOut { 0%, 100% { opacity: 1; } 12%, 55% { opacity: 0; } 67% { opacity: 1; } }
 /* the app: a phone screen, beside the card */
 .card-preview.phone { width: 184px; padding: 5px; left: calc(100% + 18px); bottom: 50%; translate: -10px 50%; border-radius: 30px; background: #0b0b0d; border: 1px solid #3a3a3e; }
@@ -97,8 +97,8 @@ a.card-preview::after { content: ""; position: absolute; left: 0; right: 0; top:
 .pv-cycle { display: grid; }
 .pv-cycle img { grid-area: 1 / 1; }
 .pv-cycle img + img { opacity: 0; }
-.card.pos-c:hover .pv-cycle img:nth-child(2) { animation: pvSecond 9s ease-in-out infinite; }
-.card.pos-c:hover .pv-cycle img:nth-child(3) { animation: pvThird 9s ease-in-out infinite; }
+:is(.card.pos-c, .tiles .card):hover .pv-cycle img:nth-child(2) { animation: pvSecond 9s ease-in-out infinite; }
+:is(.card.pos-c, .tiles .card):hover .pv-cycle img:nth-child(3) { animation: pvThird 9s ease-in-out infinite; }
 @keyframes pvSecond { 0%, 28% { opacity: 0; } 34%, 90% { opacity: 1; } 91%, 100% { opacity: 0; } }
 @keyframes pvThird { 0%, 61% { opacity: 0; } 67%, 94% { opacity: 1; } 100% { opacity: 0; } }
 /* a demo video: plays in the preview, and large in the #demo window */
@@ -109,6 +109,35 @@ a.card-preview::after { content: ""; position: absolute; left: 0; right: 0; top:
 .demo video { display: block; width: 100%; aspect-ratio: 16 / 9; }
 .demo-close { position: absolute; top: 10px; right: 10px; z-index: 1; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: rgba(0, 0, 0, .65); color: #fff; font-size: 1rem; cursor: pointer; }
 .demo-close:hover { background: #fff; color: #0a0a0a; }
-@media (prefers-reduced-motion: reduce) { .card.pos-c:hover .pv-cycle img + img { animation: none; } .card.pos-c:hover .pv-scroll { transition: none; } .card.pos-c:hover .pv-swap img + img, .card.pos-c:hover .pv-swap img:first-child { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.card.pos-c, .tiles .card):hover .pv-cycle img + img { animation: none; } :is(.card.pos-c, .tiles .card):hover .pv-scroll { transition: none; } :is(.card.pos-c, .tiles .card):hover .pv-swap img + img, :is(.card.pos-c, .tiles .card):hover .pv-swap img:first-child { animation: none; } }
 .card-site { margin-left: auto; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--muted); transition: color .2s; }
 .card-site:hover { color: var(--text); }
+
+/* ALL PROJECTS: every card at once, as tiles (js/page/project-tiles.js) */
+#allProjects { padding: 0; border: 0; background: none; color: inherit; font-family: inherit; cursor: pointer; }
+.cards.tiles {
+  --foot: 5rem; /* the buttons at the bottom of a tile, which the preview leaves free */
+  grid-template-areas: none; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; place-items: stretch; min-height: 0;
+}
+.cards.tiles .card.card {
+  grid-area: auto; width: 100%; z-index: 0; display: flex; flex-direction: column; align-items: flex-start;
+  transform: none; filter: none; opacity: 1; pointer-events: auto; cursor: default; box-shadow: none;
+  transition: border-color .25s;
+}
+.cards.tiles .card.card:hover { border-color: #5a5a5c; }
+.tiles .card-pill i { display: none; }
+.tiles .card-foot { margin-top: auto; }
+/* the preview covers the text of its tile while you hover it */
+.cards.tiles .card-preview.card-preview {
+  inset: 0 0 var(--foot); width: auto; padding: 0; translate: none; scale: 1; border: 0; border-radius: 17px 17px 0 0;
+  background: #0b0b0d; box-shadow: none; transition: opacity .25s;
+}
+.cards.tiles .card.card:is(:hover, :focus-visible) .card-preview { opacity: 1; translate: none; }
+.cards.tiles .card:hover a.card-preview { pointer-events: auto; }
+.tiles a.card-preview::after, .tiles .pv-bar { display: none; }
+.tiles .pv-screen { height: 100%; aspect-ratio: auto; }
+.tiles .pv-video video { object-fit: contain; }
+.tiles .pv-swap img { object-position: 50% 50%; }
+/* phone screens stand side by side instead of taking turns */
+.tiles .card-preview.phone { display: flex; justify-content: center; gap: 10px; padding: 14px 14px 0 !important; }
+.tiles .card-preview.phone img { width: 0; flex: 0 1 34%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 12px 12px 0 0; opacity: 1; animation: none !important; }

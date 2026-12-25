@@ -4,7 +4,8 @@ import { $, $$, reduceMotion } from "../utils/dom.js";
 import { cardsBox } from "./project-cards.js";
 
 const dialog = $("#demo"), player = $("#demo video");
-const isFront = card => card.classList.contains("pos-c") && !cardsBox.classList.contains("flat");
+// only the front card of the deck is live; in the tile view every card is
+const isFront = card => cardsBox.classList.contains("tiles") || (card.classList.contains("pos-c") && !cardsBox.classList.contains("flat"));
 
 $$(".card-preview video").forEach(video => {
   const card = video.closest(".card");

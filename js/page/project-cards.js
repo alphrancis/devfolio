@@ -2,6 +2,7 @@ import { $, $$, reduceMotion } from "../utils/dom.js";
 
 /* ---- project cards: side by side while being built, then they fan out ---- */
 export const cardsBox = $("#cards");
+const isDeck = () => !cardsBox.classList.contains("flat") && !cardsBox.classList.contains("tiles");
 export function fanCards() {
   if (!cardsBox.classList.contains("flat")) return;
   const cards = $$(".card");
@@ -27,8 +28,9 @@ export function fanCards() {
 // the last one slides round behind them. Click, tap, Enter or Space all work.
 const SLOTS = ["pos-c", "pos-r", "pos-l"]; // (more than three cards: the rest wait behind)
 let swapping = false;
+export const isSwapping = () => swapping;
 function pickCard(card) {
-  if (swapping || cardsBox.classList.contains("flat") || card.classList.contains("pos-c")) return;
+  if (swapping || !isDeck() || card.classList.contains("pos-c")) return;
   swapping = true;
   const cards = $$(".card"), n = cards.length, c = cards.indexOf(card);
   const front = $(".card.pos-c");
@@ -70,7 +72,7 @@ function pickCard(card) {
 $$(".card-pill i").forEach(arrow => {
   arrow.addEventListener("click", e => {
     const card = arrow.closest(".card");
-    if (cardsBox.classList.contains("flat") || !card.classList.contains("pos-c")) return;
+    if (!isDeck() || !card.classList.contains("pos-c")) return;
     e.stopPropagation();
     const target = $(arrow.textContent.trim() === "❮" ? ".card.pos-l" : ".card.pos-r");
     if (target) pickCard(target);
@@ -78,7 +80,7 @@ $$(".card-pill i").forEach(arrow => {
 });
 $$(".card").forEach(card => {
   card.addEventListener("click", e => {
-    if (cardsBox.classList.contains("flat") || card.classList.contains("pos-c")) return;
+    if (!isDeck() || card.classList.contains("pos-c")) return;
     e.preventDefault(); // a click on a back card picks it, it doesn't follow its links
     pickCard(card);
   });

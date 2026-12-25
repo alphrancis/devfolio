@@ -4,6 +4,7 @@ import { prepText } from "./intro/typewriter.js";
 import { finish, runIntro } from "./intro/intro.js";
 import "./page/nav.js";
 import "./page/certificates.js";
+import "./page/project-tiles.js";
 import "./page/demo-video.js";
 import "./page/contact-form.js";
 

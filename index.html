@@ -47,6 +47,7 @@
   <link rel="modulepreload" href="js/intro/typewriter.js" />
   <link rel="modulepreload" href="js/intro/welcome.js" />
   <link rel="modulepreload" href="js/page/certificates.js" />
+  <link rel="modulepreload" href="js/page/project-tiles.js" />
   <link rel="modulepreload" href="js/page/demo-video.js" />
   <link rel="modulepreload" href="js/page/contact-form.js" />
   <link rel="modulepreload" href="js/page/nav.js" />
@@ -134,10 +135,11 @@
           <p class="sec-label" data-b="text"><span class="hl">01</span> / SELECTED WORK</p>
           <h2 class="sec-title" data-b="text">WORK THAT <em>SHIPS.</em></h2>
         </div>
-        <a href="https://github.com/alphrancis" target="_blank" rel="noopener" class="sec-link" data-b="text">ALL PROJECTS <span class="hl">→</span></a>
+        <button type="button" id="allProjects" class="sec-link" aria-expanded="false" aria-controls="cards" data-b="text"><span class="all-label">ALL PROJECTS</span> <span class="hl all-arrow">→</span></button>
       </div>
       <!-- Fanned project cards: click (or tap) a card at the side, or the ❮ ❯ arrows on the front card, to flip through them.
            Hover the front card to see a preview of the project; click the preview to open the site (screenshots are in images/projects/).
+           ALL PROJECTS spreads the deck into tiles; there every card shows its preview when hovered.
            The agents build the top three cards piece by piece (card, label, icon, title, text, buttons),
            then copy cards down to the rows below and retype their text (data-from = which card it copies). -->
       <div class="cards" id="cards">
