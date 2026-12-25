@@ -1,0 +1,52 @@
+/* work */
+/* Projects: three cards fanned out, the front one in the middle */
+.cards { position: relative; display: grid; grid-template-areas: "stack"; place-items: center; min-height: 400px; padding: .5rem 0 1rem; }
+.card {
+  grid-area: stack; width: min(410px, 92%); padding: 1.5rem 1.6rem 1.4rem; border-radius: 18px;
+  background: #0f0f10; border: 1px solid #2a2a2c; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8);
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1), filter .6s, opacity .6s; cursor: pointer;
+}
+.card { transition: transform .55s cubic-bezier(.22, 1, .36, 1), filter .4s, box-shadow .4s, opacity .45s; outline: none; }
+.card.pos-c { z-index: 3; cursor: default; }
+.card.pos-c:hover { transform: translateY(-7px) scale(1.015); box-shadow: 0 40px 70px -22px rgba(0, 0, 0, .9); }
+.card.pos-b { z-index: 0; transform: translateY(18px) scale(.8); opacity: 0; pointer-events: none; }
+.card:focus-visible { box-shadow: 0 0 0 2px #fff, 0 30px 60px -20px rgba(0, 0, 0, .8); }
+.card.pos-l { z-index: 1; transform: translate(-62%, 46px) rotate(-11deg) scale(.95); filter: brightness(.55); }
+.card.pos-r { z-index: 2; transform: translate(62%, 46px) rotate(11deg) scale(.95); filter: brightness(.55); }
+/* hovering a card at the back lifts it a little, as a hint that it can be picked */
+.card.pos-l:hover { transform: translate(-65%, 30px) rotate(-12deg) scale(.96); filter: brightness(.8); }
+.card.pos-r:hover { transform: translate(65%, 30px) rotate(12deg) scale(.96); filter: brightness(.8); }
+/* while the agents build them, the cards sit side by side; they fan out once all three are done */
+.cards.flat { grid-template-areas: none; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.cards.flat .card { grid-area: auto; width: 100%; transform: none; filter: none; opacity: 1; }
+.card-pill { display: inline-flex; align-items: center; gap: .55rem; padding: .32rem .8rem; border-radius: 999px; background: #ececec; color: #0a0a0a; font-family: var(--mono); font-size: .68rem; font-weight: 600; letter-spacing: .06em; }
+.card-pill i { font-style: normal; font-size: .8rem; }
+.cards:not(.flat) .card.pos-c .card-pill i { cursor: pointer; padding: 0 .15rem; transition: opacity .2s; }
+.cards:not(.flat) .card.pos-c .card-pill i:hover { opacity: .55; }
+.card-head { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0 .9rem; }
+.card-icon { width: 58px; height: 58px; flex: none; display: grid; place-items: center; border-radius: 14px; font-family: var(--display); font-size: 1.5rem; letter-spacing: .02em; }
+.card-icon.i1 { background: #f2f2f2; color: #0a0a0a; }
+.card-icon.i2 { background: linear-gradient(145deg, #3d3d40, #141416); color: #fff; border: 1px solid #3a3a3c; }
+.card-icon.i3 { background: #0a0a0a; color: #fff; border: 1px solid #f2f2f2; }
+.card-title { font-family: var(--mono); font-size: 1.15rem; font-weight: 500; letter-spacing: -.01em; }
+.card-desc { color: #b5b5b5; font-size: .95rem; line-height: 1.6; margin-bottom: 1.3rem; }
+.card-foot { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+.badge { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .8rem .4rem .6rem; border: 1px solid #5a5a5c; border-radius: 8px; background: #000; font-size: .95rem; font-weight: 600; line-height: 1.05; transition: border-color .2s; }
+.badge:hover { border-color: #fff; }
+.badge svg { width: 20px; height: 20px; fill: #fff; flex: none; }
+.badge small { display: block; font-size: .52rem; font-weight: 500; letter-spacing: .02em; color: #cfcfcf; }
+.card { position: relative; }
+/* project logos */
+.card-icon img { width: 70%; height: 70%; object-fit: contain; }
+.card-icon svg { width: 52%; height: 52%; }
+.card-icon.ic-cognium { background: linear-gradient(145deg, #3b6fd8, #1b3577); }
+.card-icon.ic-exam { background: linear-gradient(135deg, #3b82f6, #4f46e5); color: #fff; }
+.card-icon.ic-mx { background: #0c0b09; border: 1px solid #c9a55c; }
+.card-icon.ic-pb { background: #0f1512; border: 1px solid #22c55e55; }
+.card-icon.ic-pb img { width: 74%; height: 74%; }
+.card-icon.ic-mx img { width: 78%; height: 78%; }
+span.badge { cursor: default; }
+span.badge:hover { border-color: #5a5a5c; }
+
+.card-site { margin-left: auto; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--muted); transition: color .2s; }
+.card-site:hover { color: var(--text); }
