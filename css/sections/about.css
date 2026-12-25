@@ -1,0 +1,30 @@
+/* about */
+.about-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: end; margin-bottom: 3rem; }
+.about-copy { max-width: 440px; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr .85fr; border-top: 1px solid var(--line); }
+.about-col { padding: 2rem 2.2rem 0 0; }
+.about-col + .about-col { padding-left: 2.2rem; border-left: 1px solid var(--line); }
+.col-label { font-size: .66rem; font-weight: 700; letter-spacing: .14em; margin-bottom: 1.4rem; display: table; }
+.col-sub { font-size: .62rem; font-weight: 700; letter-spacing: .14em; color: var(--muted); margin: 1.2rem 0 .6rem; display: table; }
+.edu { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; }
+.edu b { display: block; font-size: .88rem; font-weight: 600; }
+.edu small { font-size: .76rem; color: var(--muted); }
+.edu > span { font-size: .7rem; color: var(--dim); white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips > span { font-size: .72rem; padding: .3rem .7rem; border: 1px solid var(--line-2); border-radius: 3px; color: #cfcac2; }
+.stack-grp { display: grid; grid-template-columns: 5.6rem 1fr; gap: .7rem; align-items: start; padding: .4rem 0; }
+.stack-k { font-size: .6rem; font-weight: 700; letter-spacing: .14em; color: var(--dim); padding-top: .45rem; }
+.steps { position: relative; padding-left: 1.4rem; border-left: 2px solid var(--line-2); }
+.step { display: grid; grid-template-columns: 40px 1fr; gap: .6rem; padding: 0 0 1.3rem; }
+.step-num { font-family: var(--display); font-size: 1.3rem; line-height: 1.2; color: var(--accent); }
+.step b { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
+.step small { font-size: .78rem; color: var(--muted); line-height: 1.5; }
+.quote {
+  margin: 2rem 0 0 2.2rem; padding: 2rem 1.8rem; border-radius: 4px; position: relative;
+  background: linear-gradient(160deg, #f4f4f4, #cfcfcf); color: #0a0a0a;
+  display: flex; flex-direction: column;
+}
+.quote-mark { font-family: var(--display); font-size: 4rem; line-height: .7; color: #0a0a0a; }
+.quote p { font-size: 1.45rem; font-weight: 500; line-height: 1.3; color: #111; margin: 1rem 0 1.4rem; }
+.sign { font-family: var(--script); font-size: 2rem; line-height: 1; color: #0a0a0a; }
+.quote small { font-size: .6rem; letter-spacing: .12em; color: rgba(0, 0, 0, .55); margin-top: .5rem; }
