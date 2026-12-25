@@ -4,6 +4,7 @@ import { prepText } from "./intro/typewriter.js";
 import { finish, runIntro } from "./intro/intro.js";
 import "./page/nav.js";
 import "./page/certificates.js";
+import "./page/demo-video.js";
 import "./page/contact-form.js";
 
 // On refresh the browser would jump back to where you were scrolled, while the agents

@@ -101,6 +101,14 @@ a.card-preview::after { content: ""; position: absolute; left: 0; right: 0; top:
 .card.pos-c:hover .pv-cycle img:nth-child(3) { animation: pvThird 9s ease-in-out infinite; }
 @keyframes pvSecond { 0%, 28% { opacity: 0; } 34%, 90% { opacity: 1; } 91%, 100% { opacity: 0; } }
 @keyframes pvThird { 0%, 61% { opacity: 0; } 67%, 94% { opacity: 1; } 100% { opacity: 0; } }
+/* a demo video: plays in the preview, and large in the #demo window */
+.pv-video { aspect-ratio: 16 / 9; }
+.pv-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.demo { width: min(1280px, 94vw, 150vh); margin: auto; padding: 0; border: 1px solid #3a3a3e; border-radius: 14px; background: #000; overflow: hidden; }
+.demo::backdrop { background: rgba(0, 0, 0, .82); }
+.demo video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.demo-close { position: absolute; top: 10px; right: 10px; z-index: 1; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: rgba(0, 0, 0, .65); color: #fff; font-size: 1rem; cursor: pointer; }
+.demo-close:hover { background: #fff; color: #0a0a0a; }
 @media (prefers-reduced-motion: reduce) { .card.pos-c:hover .pv-cycle img + img { animation: none; } .card.pos-c:hover .pv-scroll { transition: none; } .card.pos-c:hover .pv-swap img + img, .card.pos-c:hover .pv-swap img:first-child { animation: none; } }
 .card-site { margin-left: auto; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--muted); transition: color .2s; }
 .card-site:hover { color: var(--text); }
