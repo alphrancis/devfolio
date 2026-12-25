@@ -1,0 +1,7 @@
+/* footer */
+.footer {
+  max-width: var(--wrap); margin: 0 auto; padding: 1.6rem 4vw 2rem; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .72rem; color: var(--dim);
+}
+.replay-btn { font-size: .72rem; color: var(--muted); background: none; border: 1px solid var(--line-2); padding: .45rem .9rem; border-radius: 3px; cursor: pointer; transition: .2s; }
+.replay-btn:hover { color: var(--accent); border-color: var(--accent); }
