@@ -9,6 +9,7 @@
   --dim: #5f5f5f;
   --accent: #ffffff;     /* black & white theme: the accent is plain white */
   --accent-2: #ececec;
+  --red: #f0282d;        /* the AL in the name, same as the site logo */
   --display: "Anton", "Impact", sans-serif;
   --script: "Caveat", cursive;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -24,6 +25,7 @@ body {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 .hl { color: var(--muted); }
+.al { color: var(--red); }
 .muted { color: var(--muted); font-size: .92rem; }
 em { font-style: normal; }
 /* emphasised words in headings are drawn as outlines */
